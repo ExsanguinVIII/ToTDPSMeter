@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "TotDps Meter",
+  "version": "1.0.1",
+  "description": "Simple DPS meter for Titans of Time. Reads the combat log and tracks you + your party.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["*://*.titansoftime.com/*"],
+      "js": ["Content.js"],
+      "css": ["Panel.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

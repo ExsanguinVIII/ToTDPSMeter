@@ -1,0 +1,132 @@
+#TotDpsPanel {
+  position: fixed;
+  z-index: 2147483647;
+  width: 260px;
+  background: rgba(20, 20, 26, 0.9);
+  color: #ddd;
+  font: 12px/1.4 Arial, sans-serif;
+  border: 1px solid #444;
+  border-radius: 6px;
+  user-select: none;
+}
+
+#TotDpsPanel .TotHeader {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 8px;
+  background: #2b2b35;
+  border-radius: 6px 6px 0 0;
+  font-weight: bold;
+  cursor: move;
+}
+
+#TotDpsPanel .TotRows { padding: 4px; }
+
+#TotDpsPanel .TotRow {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 4px;
+  margin-bottom: 2px;
+  overflow: hidden;
+}
+
+#TotDpsPanel .TotBar {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  background: #8a3b2a;
+  opacity: 0.6;
+  z-index: -1;
+}
+
+#TotDpsPanel .TotRow { z-index: 0; }
+#TotDpsPanel .TotName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 110px; }
+#TotDpsPanel .TotTotal { text-align: right; color: #aaa; padding: 2px 4px; }
+#TotDpsPanel .TotEmpty { color: #888; padding: 4px; }
+
+#TotDpsPanel .TotOthers { padding: 0 4px; }
+#TotDpsPanel .TotOthers button { font-size: 11px; margin: 0 3px 3px 0; color: #9c9; }
+
+/* bottom buttons share the row evenly instead of bunching up on the left */
+#TotDpsPanel .TotButtons { display: flex; gap: 4px; padding: 4px; }
+#TotDpsPanel .TotButtons button { flex: 1; padding: 4px 0; text-align: center; white-space: nowrap; }
+
+#TotDpsPanel button {
+  background: #3a3a46;
+  color: #ddd;
+  border: 1px solid #555;
+  border-radius: 3px;
+  padding: 2px 6px;
+  cursor: pointer;
+  font: inherit;
+}
+#TotDpsPanel button:hover { background: #4a4a58; }
+
+#TotDpsPanel .TotStatus { padding: 0 8px 6px; color: #888; font-size: 11px; }
+
+#TotDpsPanel .TotDebug {
+  margin: 0 4px 4px;
+  max-height: 200px;
+  overflow-y: auto;
+  background: #111;
+  border-radius: 3px;
+  font-size: 11px;
+  user-select: text;
+}
+
+#TotDpsPanel .TotLine {
+  padding: 3px 6px;
+  border-bottom: 1px solid #222;
+  border-left: 3px solid #444;
+  word-wrap: break-word;
+}
+#TotDpsPanel .TotHit { border-left-color: #4c4; color: #ddd; }
+#TotDpsPanel .TotMiss { color: #777; }
+
+#TotDpsPanel .TotTag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #2a4a2a;
+  color: #9e9;
+  font-size: 10px;
+}
+
+/* the +/- next to my name */
+#TotDpsPanel .TotToggle {
+  padding: 0 4px;
+  margin-right: 4px;
+  line-height: 14px;
+  min-width: 18px;
+}
+#TotDpsPanel .TotRow .TotName { flex: 1; }
+
+/* breakdown rows under my name - indented, smaller, different colour bar */
+#TotDpsPanel .TotAbility {
+  margin-left: 22px;
+  font-size: 11px;
+  color: #bbb;
+}
+#TotDpsPanel .TotAbility .TotBar { background: #2a5a8a; }
+
+/* settings box, opened with the gear button */
+#TotDpsPanel .TotSettings { padding: 4px 8px 6px; border-top: 1px solid #333; }
+#TotDpsPanel .TotSettings label { display: block; margin-bottom: 6px; color: #aaa; font-size: 11px; }
+#TotDpsPanel .TotSettings input,
+#TotDpsPanel .TotSettings textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 2px;
+  padding: 3px 5px;
+  background: #111;
+  color: #ddd;
+  border: 1px solid #444;
+  border-radius: 3px;
+  font: 12px Arial, sans-serif;
+  user-select: text;
+}
+#TotDpsPanel .TotSettings input[type="number"] { display: inline-block; width: 50px; margin: 0 4px; }
+#TotDpsPanel .TotSettings textarea { resize: vertical; }
+#TotDpsPanel .TotSettings button { width: 100%; padding: 4px 0; }
